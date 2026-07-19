@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-dark-900 text-dark-100 antialiased;
+    margin: 0;
+    padding: 0;
+    overscroll-behavior: none;
+    font-family: system-ui, -apple-system, 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+  }
+
+  /* iOS safe area */
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* 自定义滚动条隐藏 */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium transition-all active:scale-95 min-h-[44px];
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700;
+  }
+
+  .btn-secondary {
+    @apply btn bg-dark-700 text-dark-100 hover:bg-dark-600;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+
+  .btn-ghost {
+    @apply btn text-dark-300 hover:bg-dark-800;
+  }
+
+  .card {
+    @apply rounded-2xl bg-dark-800 p-4 border border-dark-700;
+  }
+
+  .input {
+    @apply w-full rounded-xl bg-dark-800 border border-dark-700 px-4 py-3 text-sm text-white placeholder-dark-500 focus:border-primary-500 focus:outline-none min-h-[44px];
+  }
+
+  .label {
+    @apply text-xs font-medium text-dark-400 uppercase tracking-wide mb-1.5;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .badge-blue { @apply badge bg-primary-500/20 text-primary-300; }
+  .badge-orange { @apply badge bg-orange-500/20 text-orange-300; }
+  .badge-red { @apply badge bg-red-500/20 text-red-300; }
+  .badge-green { @apply badge bg-green-500/20 text-green-300; }
+  .badge-gray { @apply badge bg-dark-600 text-dark-300; }
+}
+
+/* 过渡动画 */
+.transition-all {
+  transition-property: all;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
